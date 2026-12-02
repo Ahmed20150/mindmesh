@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useSession } from '../auth/SessionProvider.jsx';
 import { useApi } from '../api/client.js';
+import ThemeToggle from './ThemeToggle.jsx';
 
 export default function Header() {
   const { signOut, user } = useSession();
@@ -48,6 +49,7 @@ export default function Header() {
       </nav>
       <div className="header-user">
         <span className="muted">{user?.email}</span>
+        <ThemeToggle />
         <button type="button" data-testid="logout-button" onClick={handleLogout}>
           Log out
         </button>

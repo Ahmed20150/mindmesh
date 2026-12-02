@@ -8,15 +8,29 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ForceGraph2D from 'react-force-graph-2d';
 import { forceCollide } from 'd3-force';
+import { useTheme } from '../theme.js';
 
-const COLORS = {
-  background: '#1e1e1e',
-  node: '#9a9a9a',
-  nodeActive: '#a88bfa',
-  link: 'rgba(160, 160, 170, 0.35)',
-  linkActive: '#a88bfa',
-  label: '#dcddde',
-  faded: 0.15,
+const PALETTES = {
+  dark: {
+    background: '#1e1e1e',
+    node: '#9a9a9a',
+    nodeActive: '#a88bfa',
+    link: 'rgba(160, 160, 170, 0.35)',
+    linkDim: 'rgba(160, 160, 170, 0.06)',
+    linkActive: '#a88bfa',
+    label: '#dcddde',
+    faded: 0.15,
+  },
+  light: {
+    background: '#ffffff',
+    node: '#8b8b93',
+    nodeActive: '#6d5bd0',
+    link: 'rgba(90, 90, 100, 0.3)',
+    linkDim: 'rgba(90, 90, 100, 0.06)',
+    linkActive: '#6d5bd0',
+    label: '#2a2a2e',
+    faded: 0.2,
+  },
 };
 
 // More links, bigger node (gently, so hubs don't swamp the view).
@@ -29,6 +43,8 @@ export default function GraphView({ nodes, links, onNodeClick }) {
   const fittedRef = useRef(false);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [hoverId, setHoverId] = useState(null);
+  const [theme] = useTheme();
+  const COLORS = PALETTES[theme];
 
   // The library mutates the objects it is given, so hand it copies.
   const graphData = useMemo(
@@ -101,7 +117,7 @@ export default function GraphView({ nodes, links, onNodeClick }) {
       }
       ctx.globalAlpha = 1;
     },
-    [hoverId, isActive]
+    [hoverId, isActive, COLORS]
   );
 
   // Make the clickable area match the drawn circle (plus a little slack).
@@ -128,7 +144,7 @@ export default function GraphView({ nodes, links, onNodeClick }) {
           nodeCanvasObject={drawNode}
           nodePointerAreaPaint={paintHitArea}
           linkColor={(l) =>
-            linkTouchesHover(l) ? COLORS.linkActive : hoverId ? 'rgba(160,160,170,0.06)' : COLORS.link
+            linkTouchesHover(l) ? COLORS.linkActive : hoverId ? COLORS.linkDim : COLORS.link
           }
           linkWidth={(l) => (linkTouchesHover(l) ? 1.6 : 0.8)}
           onNodeHover={(node) => {
