@@ -29,16 +29,12 @@ supabase/.branches/
 supabase/.temp/
 
 # Generated run artifacts
-# These are produced per user run and should not be committed from the root
-# of the repo. The exception is examples/mini-twenty/, which IS committed.
-/server/
-/client/
-/docs/scope.md
-/docs/reference-brief.md
-/docs/prd.md
-/docs/decisions.md
-/docs/user-stories.md
-/docs/api-contract.md
+# This repo keeps its Sprint Zero run (Mindmesh): the spec set in docs/ and the
+# build in server/ and client/ are committed. Only local data stays out.
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
 
 # Logs
 logs/
