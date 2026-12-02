@@ -18,7 +18,7 @@ A small web version of [Obsidian](https://obsidian.md)'s core idea: linked notes
 
 ## Demo
 
-[![Watch the Mindmesh demo](media/graph-dark.png)](media/mindmesh-demo.mp4)
+[![Watch the Mindmesh demo](media/graph-dark.png)](https://drive.google.com/file/d/1p_Htf2hZyytHyAU_KUR_0dtEur_4KsNy/view?usp=sharing)
 
 **[Watch the 80-second demo video on Google Drive](https://drive.google.com/file/d/1p_Htf2hZyytHyAU_KUR_0dtEur_4KsNy/view?usp=sharing)** (or [the copy in this repo](media/mindmesh-demo.mp4)): sign up, create notes, link them, see them in the graph, then log out and back in to find everything still there.
 
